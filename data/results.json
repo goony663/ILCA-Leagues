@@ -7,12 +7,44 @@
   "drive": "https://drive.google.com/drive/folders/1jJgn8b1U44_tK8pYW7FPU0GSjuxUbxlo",
   "items": [
    {
+    "kind": "boulder",
+    "start": "2026-11-25",
+    "title": "מאנקיז נתניה",
+    "sub": "ליגה ארצית בולדר",
+    "cats": "כל הקטגוריות (U11-U19)",
+    "pdf": "https://drive.google.com/file/d/17WOOQ3nOcfzWSSwOEILop-E4Hla-b9lT/view"
+   },
+   {
+    "kind": "boulder",
+    "start": "2026-11-20",
+    "title": "טיפוס אורבני רחובות",
+    "sub": "ליגה ארצית בולדר",
+    "cats": "כל הקטגוריות (U11-U19)",
+    "pdf": "https://drive.google.com/file/d/1h-yCzLe5hmG0uv4chzTwn298Hi3C_rVS/view"
+   },
+   {
+    "kind": "boulder",
+    "start": "2026-11-20",
+    "title": "פרפורמנס רוק חיפה",
+    "sub": "ליגה ארצית בולדר",
+    "cats": "כל הקטגוריות (U11-U19)",
+    "pdf": "https://drive.google.com/file/d/1VUUUyoS1czpxvk2UMQztAEHCsSCJQWmp/view"
+   },
+   {
+    "kind": "boulder",
+    "start": "2026-11-13",
+    "title": "קיר לוין חדרה",
+    "sub": "ליגה ארצית בולדר",
+    "cats": "כל הקטגוריות (U11-U19)",
+    "pdf": "https://drive.google.com/file/d/1Ne8ftvEuE-gYjfOTsGZOJADSsK7bnqyM/view"
+   },
+   {
     "kind": "lead",
     "start": "2026-11-03",
     "title": "THE WALL מודיעין",
     "sub": "ליגה ארצית הובלה",
     "cats": "כל הקטגוריות (U11-U19)",
-    "pdf": ""
+    "pdf": "https://drive.google.com/file/d/1wEqJGBiHO4aoYOUnx4Jw75gT_3vJIe8K/view"
    },
    {
     "kind": "lead",
