@@ -82,9 +82,10 @@ After every competition, replace the old podium lines with the new ones and remo
 
 Per league there is a `drive` folder link and `items`. Each item is one competition: `kind`, `start`, `title`, `sub`, `cats`, `pdf` (link to the results PDF; empty = not yet).
 
-### `data/national-leaders.json`, `data/national-photos.json`
+### `data/national-photos.json`
 
-`national-leaders.json` holds the National League leaders table. `national-photos.json` holds the slideshow photos, shown at the bottom of the landing page (`index.html`). Both are empty until there's content; the pages hide empty sections.
+`national-photos.json` holds the slideshow photos, shown at the bottom of the landing page (`index.html`); the page hides it when empty.
+The National League leaders (מובילי הליגה) need no updating: `national.html` reads them live from the published cumulative-points Google Sheet (the same source as ligaartzit.github.io/ligaartzit), top 3 per category, for boulder and lead.
 Photo credit: הילארי חכמון.
 
 ## Elite League (ליגת העל) after each competition

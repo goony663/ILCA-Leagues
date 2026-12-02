@@ -202,26 +202,65 @@ ILCA.json('data/calendar.json').then(cal => {
   document.getElementById('upcoming').innerHTML = n.length ? n.map(c => upcomingRow(c)).join('') : '<div class="empty">אין תחרויות קרובות כרגע.</div>';
 }).catch(() => { document.getElementById('upcoming').innerHTML = '<div class="empty">לא ניתן לטעון את רשימת התחרויות.</div>'; });
 
-/* league leaders: data/national-leaders.json  {updatedAfter, boulder:{'U13 בנות':[[name, club, points],...]}, lead:{...}} */
+/* league leaders: live from the published cumulative-points sheet (same source as ligaartzit.github.io/ligaartzit) */
 (function(){
+  const SRC = {
+    boulder: 'https://docs.google.com/spreadsheets/d/e/2PACX-1vQUStnbf1_ODv8oLUjTQUEA616Uw-RP1bLdj9r6I-5n0qc-TqpyIF9bdQd1dCImH5GpkjL5eKU0NbIa/pub?gid=1628112734&single=true&output=csv',
+    lead:    'https://docs.google.com/spreadsheets/d/e/2PACX-1vQUStnbf1_ODv8oLUjTQUEA616Uw-RP1bLdj9r6I-5n0qc-TqpyIF9bdQd1dCImH5GpkjL5eKU0NbIa/pub?gid=615586315&single=true&output=csv'
+  };
   const cats = []; ['U11','U13','U15','U17','U19'].forEach(a => { cats.push(a + ' בנות'); cats.push(a + ' בנים'); });
-  let disc = 'boulder', cat = cats[0], data = null;
+  let disc = 'boulder', cat = cats[0];
+  const data = {}, state = {};
   const sel = document.getElementById('lcat');
   sel.innerHTML = cats.map(c => `<option>${c}</option>`).join('');
   sel.onchange = () => { cat = sel.value; draw(); };
   const fills = ['var(--navy)','var(--slate)','var(--steel)'];
+  function parseCSV(t){
+    const out = []; let row = [], cur = '', q = false;
+    for (let i = 0; i < t.length; i++) {
+      const c = t[i];
+      if (q) { if (c === '"') { if (t[i + 1] === '"') { cur += '"'; i++; } else q = false; } else cur += c; }
+      else if (c === '"') q = true;
+      else if (c === ',') { row.push(cur); cur = ''; }
+      else if (c === '\n' || c === '\r') { if (c === '\r' && t[i + 1] === '\n') i++; row.push(cur); out.push(row); row = []; cur = ''; }
+      else cur += c;
+    }
+    if (cur || row.length) { row.push(cur); out.push(row); }
+    return out;
+  }
+  const num = v => { const x = parseFloat(String(v == null ? '' : v).replace(/,/g, '').trim()); return isNaN(x) ? null : x; };
+  function rowsOf(grid){
+    const h = grid.findIndex(r => (r[0] || '').trim() === 'מזהה'); if (h < 0) return [];
+    const H = grid[h].map(x => (x || '').trim()), col = n => H.indexOf(n);
+    const cName = col('שם'), cCat = col('קטגוריה'), cClub = col('מועדון'), cTot = col('סה"כ ניקוד'), cRank = col('דירוג בקטגוריה');
+    return grid.slice(h + 1).map(r => ({ name: (r[cName] || '').trim(), cat: (r[cCat] || '').trim(), club: (r[cClub] || '').trim(), total: num(r[cTot]), rank: num(r[cRank]) }))
+               .filter(r => r.name && r.total !== null && r.rank !== null);
+  }
+  const fmt = n => Number.isInteger(n) ? n.toLocaleString('he-IL') : (Math.round(n * 10) / 10).toLocaleString('he-IL');
   function draw(){
     ILCA.discButtons(document.getElementById('ldiscs'), disc, d => { disc = d; draw(); });
-    const rows = data && data[disc] && data[disc][cat] || [];
-    document.getElementById('leaders').innerHTML = rows.length ? rows.slice(0, 3).map((r, i) => `
-      <li class="item" style="gap:16px"><span class="lead-badge" style="background:${fills[i]}"><span>${i + 1}</span></span>
-        <div class="body"><strong style="font-size:17px">${ILCA.esc(r[0])}</strong><span style="font-size:13px;color:var(--muted)">${ILCA.esc(r[1])}</span></div>
-        <div style="display:flex;flex-direction:column;align-items:flex-end"><strong class="disp" style="font-size:30px">${ILCA.esc(r[2])}</strong><span style="font-size:12px;color:var(--muted)">נקודות בליגה</span></div></li>`).join('')
-      : '<li class="empty">טבלת מובילי הליגה תתפרסם כאן במהלך העונה.</li>';
-    document.getElementById('lnote').textContent = data && data.updatedAfter ? `${ILCA.KIND[disc]} · ${cat} · מעודכן אחרי ${data.updatedAfter}` : '';
+    const el = document.getElementById('leaders');
+    if (state[disc] !== 'ok') {
+      el.innerHTML = `<li class="empty">${state[disc] === 'err' ? 'לא ניתן לטעון את טבלת הניקוד כרגע.' : 'טוען…'}</li>`;
+      document.getElementById('lnote').textContent = '';
+      return;
+    }
+    const rows = data[disc].filter(r => r.cat === cat && r.rank <= 3).sort((a, b) => a.rank - b.rank);
+    el.innerHTML = rows.length ? rows.map(r => `
+      <li class="item" style="gap:16px"><span class="lead-badge" style="background:${fills[Math.min(r.rank, 3) - 1]}"><span>${r.rank}</span></span>
+        <div class="body"><strong style="font-size:17px">${ILCA.esc(r.name)}</strong><span style="font-size:13px;color:var(--muted)">${ILCA.esc(r.club)}</span></div>
+        <div style="display:flex;flex-direction:column;align-items:flex-end"><strong class="disp" style="font-size:30px">${fmt(r.total)}</strong><span style="font-size:12px;color:var(--muted)">נקודות בליגה</span></div></li>`).join('')
+      : '<li class="empty">אין עדיין ניקוד בקטגוריה הזו.</li>';
+    document.getElementById('lnote').textContent = `${ILCA.KIND[disc]} · ${cat} · מתעדכן אוטומטית מטבלת הניקוד המצטבר`;
   }
+  ['boulder', 'lead'].forEach(k => {
+    state[k] = 'loading';
+    fetch(SRC[k]).then(r => { if (!r.ok) throw 0; return r.text(); })
+      .then(t => { data[k] = rowsOf(parseCSV(t)); state[k] = 'ok'; })
+      .catch(() => { state[k] = 'err'; })
+      .then(() => { if (k === disc) draw(); });
+  });
   draw();
-  ILCA.json('data/national-leaders.json').then(d => { data = d; draw(); }).catch(() => {});
 })();
 
 ''')
