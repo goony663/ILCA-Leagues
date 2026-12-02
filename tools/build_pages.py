@@ -120,7 +120,7 @@ def accordion(aid, title, subtitle, inner):
   <div class="acc-p" id="{aid}" hidden>{inner}</div></section>'''
 
 def navcard(title, text, go, href=None, page=None, bar='var(--steel)', plain=False):
-    attr = f'href="{href}"' if href else (f'data-page="{page}"' if page else '')
+    attr = f'href="{href}" target="_blank" rel="noopener"' if href else (f'data-page="{page}"' if page else '')
     tag = 'a' if attr else 'div'
     cls = 'lcard' + (' plain' if plain else '')
     gocls = 'go' if attr else 'go" style="color:var(--slate)'
@@ -193,7 +193,7 @@ f'''<div class="row2">
   </section>
   <nav class="side-nav" aria-label="תוצאות">
     {navcard('תוצאות התחרויות','התוצאות המלאות של כל תחרות, בבולדר ובהובלה','לתוצאות',page='nationalResults')}
-    {navcard('תוצאות הליגה','הניקוד המצטבר בבולדר ובהובלה, לפי קטגוריה','בקרוב',bar='var(--navy)')}
+    {navcard('תוצאות הליגה','הניקוד המצטבר בבולדר ובהובלה, לפי קטגוריה','לניקוד המצטבר',href='https://ligaartzit.github.io/ligaartzit/',bar='var(--navy)')}
   </nav>
 </div>''',
 UPCOMING_JS + r'''
