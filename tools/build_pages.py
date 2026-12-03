@@ -198,7 +198,7 @@ f'''<div class="row2">
 </div>''',
 UPCOMING_JS + r'''
 ILCA.json('data/calendar.json').then(cal => {
-  const n = nextOf(cal.items || [], 'national', 3);
+  const n = nextOf(cal.items || [], 'national', 6);
   document.getElementById('upcoming').innerHTML = n.length ? n.map(c => upcomingRow(c)).join('') : '<div class="empty">אין תחרויות קרובות כרגע.</div>';
 }).catch(() => { document.getElementById('upcoming').innerHTML = '<div class="empty">לא ניתן לטעון את רשימת התחרויות.</div>'; });
 
