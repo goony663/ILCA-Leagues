@@ -8,6 +8,14 @@
   "items": [
    {
     "kind": "boulder",
+    "start": "2026-12-04",
+    "title": "פרפורמנס רוק תל אביב",
+    "sub": "ליגה ארצית בולדר",
+    "cats": "קטגוריות U15-U19",
+    "pdf": "https://drive.google.com/file/d/1dJJOQGohAETIbOXzyQb5eWLB0mhEWgl1/view"
+   },
+   {
+    "kind": "boulder",
     "start": "2026-11-25",
     "title": "מאנקיז נתניה",
     "sub": "ליגה ארצית בולדר",
