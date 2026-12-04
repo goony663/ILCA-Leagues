@@ -82,6 +82,9 @@ After every competition, replace the old podium lines with the new ones and remo
 
 Per league there is a `drive` folder link and `items`. Each item is one competition: `kind`, `start`, `title`, `sub`, `cats`, `pdf` (link to the results PDF; empty = not yet).
 
+
+**Automatic linking (National League):** a scheduled task in the competition manager's Claude account ("National League results PDF linker") runs every evening, hourly from 15:53 to 22:53 Israel time. It looks for competitions held today or in the last 2 days that have no results link yet, finds the matching PDF in the National League Drive folder (by date in the file name, discipline folder and venue name), adds the link to `data/results.json` and pushes. It messages the user only when it linked something or found a problem. It relies on `data/calendar.json` being up to date, so keep the calendar synced with the sheet.
+
 ### `data/national-photos.json`
 
 `national-photos.json` holds the slideshow photos, shown at the bottom of the landing page (`index.html`); the page hides it when empty.
