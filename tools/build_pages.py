@@ -69,9 +69,11 @@ function resultsPage(league){
     const label = ILCA.KIND[disc];
     document.getElementById('htitle').textContent = `תחרויות ${label} שהתקיימו`;
     const kindOk = c => c.kind === disc || (disc === 'boulder' && c.kind === 'sim' && /בולדר/.test(c.sub)) || (disc === 'lead' && c.kind === 'sim' && /הובלה/.test(c.sub));
-    const past = cal.filter(c => c.league === league && !c.status && kindOk(c) && ILCA.dayDiff(c.end || c.start) < 0)
-                    .sort((a, b) => ILCA.D(b.start) - ILCA.D(a.start));
     const pdfOf = c => { const r = (res.items || []).find(x => x.start === c.start && x.title === c.title); return r && r.pdf; };
+    /* held = ended before today, or held today and its results are already up */
+    const held = c => { const dd = ILCA.dayDiff(c.end || c.start); return dd < 0 || (dd <= 0 && ILCA.dayDiff(c.start) <= 0 && !!pdfOf(c)); };
+    const past = cal.filter(c => c.league === league && !c.status && kindOk(c) && held(c))
+                    .sort((a, b) => ILCA.D(b.start) - ILCA.D(a.start));
     document.getElementById('list').innerHTML = past.map(c => {
       const d = ILCA.D(c.start), pdf = pdfOf(c);
       return `<article class="item" style="flex-wrap:wrap;padding:12px 0">
