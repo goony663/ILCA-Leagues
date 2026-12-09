@@ -83,7 +83,13 @@ After every competition, replace the old podium lines with the new ones and remo
 Per league there is a `drive` folder link and `items`. Each item is one competition: `kind`, `start`, `title`, `sub`, `cats`, `pdf` (link to the results PDF; empty = not yet).
 
 
-**Automatic linking (National League):** a scheduled task in the competition manager's Claude account ("National League results PDF linker") runs only around competition days: on each competition's last day at 17:53, 19:53 and 21:53, and the next morning at 09:53 (Israel time). Each run finds the matching PDF in the National League Drive folder (date in the file name, discipline folder, venue name), adds the link to `data/results.json`, pushes, and then schedules its own next run from `data/calendar.json`. It messages the user only when it linked something, found a problem, or gave up on a competition. Because it plans from the calendar, keep the calendar synced with the sheet; after a calendar change that adds or moves a competition before the next scheduled check, the task's next run time should be updated too (in the competition manager's account).
+**Linking a results PDF (Open / National League)** — the usual request after a competition ("I uploaded the results of X to the folder, link them"):
+1. Find the PDF in the league's Drive results folder (National League: folder `1jJgn8b1U44_tK8pYW7FPU0GSjuxUbxlo`, subfolders בולדר / הובלה; Open League: the `drive` folder in `data/results.json`). File names carry the venue and the date, e.g. "תוצאות לפרסום - מאנקיז אשדוד 8.12.26.pdf".
+2. Check that the file is viewable by anyone with the link (Drive visibility "UNLISTED"/"anyone with the link"). If not, ask the person to change its sharing first.
+3. Find the competition in `data/calendar.json` (same league and date). In `data/results.json`, under that league's `items`, update the item with the same `start` and `title`, or add one copying `kind`, `start`, `title`, `sub`, `cats` from the calendar item, and set `"pdf": "https://drive.google.com/file/d/<fileId>/view"`. Keep items sorted newest first. No rebuild needed.
+4. Privacy check, commit, push, and check the results page: the competition shows "לתוצאות (PDF)". A competition held today appears as soon as its PDF is linked.
+
+There is no automatic linking: someone has to ask (the competition manager or Noam, each through their own Claude).
 
 ### `data/national-photos.json`
 
