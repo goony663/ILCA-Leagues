@@ -66,6 +66,7 @@ Each item looks like this:
 | `status` | `"בוטלה"` for a cancelled competition. Keep the item; it is shown struck through. |
 | `approx` | text such as `"מאי–יוני"` when there's no exact date yet. It isn't shown as an upcoming competition. |
 | `fee`, `feeMember` | Open League only |
+| `info` | link to the competition's info page (the Open League sheet's "קישור לדף מידע" column); shown as "לדף המידע" |
 | `regOpen`, `regCloseTime`, `link` | championships; registration status is computed from these |
 
 Quirks of the sheet:
