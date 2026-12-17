@@ -100,35 +100,17 @@ Photo credit: הילארי חכמון.
 
 ## Elite League (ליגת העל) after each competition
 
-All of the Elite page's data is in `tools/elite/`:
-- `meta.json`: `upcoming` (next competitions; keep in sync with `calendar.json`) and `past` (competitions with results, plus their Drive folder id; the page's "כל התוצאות" button opens that folder). It also has a `pdf` section with round-PDF ids. The page no longer shows those links (removed on request), so it doesn't need updating.
-- `results_all.json`: one row per athlete per competition, in the same format as the national rankings dataset.
-- `u17group.json`: the joint U15+U17 ranking. The U17 podium cards use it, with U15 athletes tagged.
+**The Elite page has no results of its own.** `elite.html` reads everything in the browser from the national rankings site (repo `goony663/National-Rankings`, folder `data/`):
+- `results.json`: every athlete's place per competition. This is the rankings' own data, updated with the rankings procedure (the "israel-climbing-rankings-update" skill).
+- `competitions.json`: the season calendar. Elite League competitions are those with `kind: "league"`.
+- `elite.json`: Elite-page extras per competition: full `venue`, `cats`, `regClose`, the Drive results `folder` (the "כל התוצאות" button), and `u17group`, the joint U15+U17 list for the U17 podium cards (U15 athletes tagged).
 
-The page shows podiums for בוגרים / בוגרות (the open pool, adults+U21+U19) and U17 only.
+So after an Elite League competition:
+1. **Update the national rankings** as usual (results computed once, checked against the official PDFs).
+2. In the rankings repo's `data/elite.json`, set the competition's `folder` (Drive folder id of its results), and add its joint U15+U17 list under `u17group` (`python3 -I tools/results/u17group.py COMP_ID boulder r1.xlsx path/to/national-rankings/data/elite.json`, or from the joint U17 PDF when there are no xlsx files). For a new competition, also add `venue`, `cats`, `regClose`.
+3. Update the podium lines in this repo's `data/updates.json` (the landing page's updates bar). The Elite page builds its own updates bar.
 
-Steps:
-1. **Get the files.** The results-system xlsx files (one per round) and the PDFs are in the competition's Google Drive folder.
-   Download the xlsx files to a scratch folder outside the repo.
-   **Never commit xlsx files; they contain ID numbers.**
-2. **Compute the rows.**
-   - Boulder: `python3 -I tools/results/build_boulder.py B-L3 r1.xlsx r2.xlsx > /tmp/rows.json`
-   - Lead: `python3 -I tools/results/build_lead.py L-L2 r1.xlsx r2.xlsx > /tmp/rows.json`
-
-   Competition ids: `B-L1`, `B-L2`, `B-L3` (boulder), `L-L1`, `L-L2` (lead).
-3. **Check against the official PDFs before using the rows.** Compare the top places of each round-2 PDF (בוגרים, בוגרות) and the U17 PDFs with the computed places.
-   They must match exactly. Rounds are matched by name + gender: the round-2 files have no ID numbers, and bib numbers can change between rounds.
-   This step caught a real error in B-L2. Don't skip it.
-4. **Add the rows to `results_all.json`.** Remove any old rows of that competition first, then append the new ones.
-5. **Compute the U17 group** (it writes into `u17group.json` itself):
-   - Boulder: `python3 -I tools/results/u17group.py B-L3 boulder r1.xlsx`
-   - Lead: `python3 -I tools/results/u17group.py L-L2 lead r1.xlsx r2.xlsx`
-6. **Update `meta.json`:** add the competition to `past`, with its Drive folder id. Look at an existing one for the format.
-7. **Rebuild:** `python3 tools/elite/build_elite.py`. It refuses to build if a 9-digit number (an ID) appears in the data.
-8. **Update the chyron:** edit the podium lines in `data/updates.json`. The Elite page builds its own chyron automatically.
-9. Run the privacy check, commit, push, and check the live page (see below).
-
-The same results also feed the national rankings (a separate repo, `goony663/National-Rankings`, with its own procedure). Updating this site does not update the rankings, and vice versa.
+Nothing in this repo needs rebuilding. `tools/elite/build_elite.py` is only for changes to the page's design (`template.html`).
 
 ## Naming rules (Hebrew text)
 

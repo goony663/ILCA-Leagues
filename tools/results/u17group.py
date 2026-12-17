@@ -1,7 +1,9 @@
-"""Joint U15+U17 ranking (the U17 climbing group) for one competition → tools/elite/u17group.json
+"""Joint U15+U17 ranking (the U17 climbing group) for one competition → ELITE_JSON["u17group"][COMP_ID]
 
-  python3 -I tools/results/u17group.py COMP_ID boulder round1.xlsx
-  python3 -I tools/results/u17group.py COMP_ID lead round1.xlsx round2.xlsx
+  python3 -I tools/results/u17group.py COMP_ID boulder round1.xlsx [ELITE_JSON]
+  python3 -I tools/results/u17group.py COMP_ID lead round1.xlsx round2.xlsx [ELITE_JSON]
+
+ELITE_JSON = the national rankings repo's data/elite.json (default: ../national-rankings/data/elite.json next to this repo).
 
 Boulder: by round-1 score, ties by fewer top attempts then fewer zone attempts (U17 has one round).
 Lead: qualification points (geometric mean of route places) over U15+U17, then round 2 height, ties by round-1 place.
@@ -9,7 +11,7 @@ Lead: qualification points (geometric mean of route places) over U15+U17, then r
 import sys, os, json, openpyxl
 YES = {'כן','yes','Yes','TRUE','True',True,1,'1','+','v','V','✓'}
 GRP = {'בנים U17':'U17','בנות U17':'U17','בנים U15':'U15','בנות U15':'U15'}
-OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'elite', 'u17group.json')
+OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..', 'national-rankings', 'data', 'elite.json')
 def load(p):
     ws = openpyxl.load_workbook(p, data_only=True)['תוצאות']; it = ws.iter_rows(values_only=True); hdr = next(it)
     return [dict(zip(hdr, r)) for r in it if r[1]]
@@ -75,8 +77,10 @@ def lead(r1p, r2p):
     return out
 if __name__ == '__main__':
     comp, disc = sys.argv[1], sys.argv[2]
+    nfiles = 1 if disc == 'boulder' else 2
     res = boulder(sys.argv[3]) if disc == 'boulder' else lead(sys.argv[3], sys.argv[4])
-    allg = json.load(open(OUT)) if os.path.exists(OUT) else {}
-    allg[comp] = res
-    json.dump(allg, open(OUT, 'w'), ensure_ascii=False)
+    out = sys.argv[3 + nfiles] if len(sys.argv) > 3 + nfiles else OUT
+    data = json.load(open(out))
+    data.setdefault('u17group', {})[comp] = res
+    json.dump(data, open(out, 'w'), ensure_ascii=False, indent=1)
     for g, rows in res.items(): print(comp, g, len(rows), [r for r in rows if r[0] <= 3])

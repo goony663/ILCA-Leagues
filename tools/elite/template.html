@@ -174,8 +174,39 @@ footer{font-size:13px;color:var(--muted);border-top:1px solid var(--mist);paddin
 </div>
 
 <script>
-const RESULTS = __RESULTS__;
-const META = __META__;
+/* All data comes from the national rankings site (same origin): one update there updates this page too.
+   results.json = place of every athlete per competition; competitions.json = season calendar;
+   elite.json = Elite League extras (full venue, categories, registration close, Drive results folder, joint U15+U17 list). */
+const DATA_BASE = '/National-Rankings/data/';
+let RESULTS = {}, META = {upcoming: [], past: []};
+function rerank(rows){ const s = rows.slice().sort((a,b) => a.place - b.place); let prev = null, place = 0;
+  return s.map((r, i) => { if (r.place !== prev) { place = i + 1; prev = r.place; } return Object.assign({}, r, {place}); }); }
+function buildData(res, comps, extra){
+  const out = {};
+  [...new Set(res.map(r => r.comp))].forEach(comp => {
+    const cr = res.filter(r => r.comp === comp), d = {};
+    ['M','W'].forEach(g => {
+      const gr = cr.filter(r => r.gender === g);
+      const open = gr.filter(r => r.pool === 'open').sort((a,b) => a.place - b.place);
+      const tabs = {OPEN: open};
+      ['U21','U19','U17'].forEach(c => {
+        const own = gr.filter(r => r.pool === c);
+        if (own.length) tabs[c] = own.sort((a,b) => a.place - b.place);
+        else { const sub = open.filter(r => r.cat === c); if (sub.length) tabs[c] = rerank(sub); }
+      });
+      d[g] = {}; Object.keys(tabs).forEach(k => d[g][k] = tabs[k].map(r => [r.place, r.athlete, r.club, r.cat]));
+    });
+    out[comp] = d;
+  });
+  Object.entries(extra.u17group || {}).forEach(([comp, v]) => Object.entries(v).forEach(([g, rows]) => { if (out[comp] && out[comp][g]) out[comp][g].U17 = rows; }));
+  RESULTS = out;
+  const league = comps.filter(c => c.kind === 'league').map(c => Object.assign(
+    {id: c.id, name: c.name, disc: c.disc, start: c.start, end: c.end, venue: c.venue, cats: 'בוגרים, U17'}, (extra.comps || {})[c.id] || {}));
+  META = {
+    upcoming: league.filter(c => c.regClose),
+    past: league.filter(c => c.folder)
+  };
+}
 // Federation page with the national rankings (המדרג הלאומי). Replace with the ilca.org.il page address.
 const RANKINGS_URL = 'https://ilca.org.il/%d7%94%d7%9e%d7%93%d7%a8%d7%92-%d7%94%d7%9c%d7%90%d7%95%d7%9e%d7%99-%d7%91%d7%98%d7%99%d7%a4%d7%95%d7%a1/';
 // Landing page of all leagues (תחרויות לאומיות). Replace with its address on the federation website.
@@ -205,7 +236,6 @@ const regText = c => dayDiff(c.regClose) >= 0
   : `הרישום נסגר <strong class="ltr">${dm(D(c.regClose))}</strong>`;
 
 /* upcoming + next */
-const upcoming = META.upcoming.filter(c => dayDiff(c.end) >= 0).sort((a,b) => D(a.start) - D(b.start));
 function renderUpcoming(){
   $('#upcoming').innerHTML = upcoming.length ? upcoming.map(c => `
     <article class="item">
@@ -227,7 +257,6 @@ function renderNext(){
 }
 
 /* past results, each with collapsible podiums */
-const past = META.past.filter(c => RESULTS[c.id]).sort((a,b) => D(a.start) - D(b.start));
 const CARDS = [['M','OPEN','בוגרים'],['W','OPEN','בוגרות'],['M','U17','בנים U17'],['W','U17','בנות U17']];
 function podiums(c){
   const R = RESULTS[c.id];
@@ -293,7 +322,19 @@ function renderChyron(){
 }
 
 $('#backlink').href = LANDING_URL;
-renderUpcoming(); renderNext(); renderPast(); renderChyron();
+let upcoming = [], past = [];
+renderNext();
+$('#upcoming').innerHTML = $('#past').innerHTML = '<div class="empty">טוען…</div>';
+const get = f => fetch(DATA_BASE + f, {cache: 'no-cache'}).then(r => { if (!r.ok) throw new Error(f); return r.json(); });
+Promise.all([get('results.json'), get('competitions.json'), get('elite.json')]).then(([res, comps, extra]) => {
+  buildData(res, comps, extra);
+  upcoming = META.upcoming.filter(c => dayDiff(c.end) >= 0).sort((a,b) => D(a.start) - D(b.start));
+  past = META.past.filter(c => RESULTS[c.id]).sort((a,b) => D(a.start) - D(b.start));
+  renderUpcoming(); renderPast(); renderChyron();
+  if (window.ILCA && ILCA.postHeight) ILCA.postHeight();
+}).catch(() => {
+  $('#upcoming').innerHTML = $('#past').innerHTML = '<div class="empty">לא ניתן לטעון את הנתונים כרגע. נסו לרענן את הדף.</div>';
+});
 if (location.hash) { try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {} }
 </script>
 </body>
