@@ -103,11 +103,13 @@ Photo credit: הילארי חכמון.
 **The Elite page has no results of its own.** `elite.html` reads everything in the browser from the national rankings site (repo `goony663/National-Rankings`, folder `data/`):
 - `results.json`: every athlete's place per competition. This is the rankings' own data, updated with the rankings procedure (the "israel-climbing-rankings-update" skill).
 - `competitions.json`: the season calendar. Elite League competitions are those with `kind: "league"`.
-- `elite.json`: Elite-page extras per competition: full `venue`, `cats`, `regClose`, the Drive results `folder` (the "כל התוצאות" button), and `u17group`, the joint U15+U17 list for the U17 podium cards (U15 athletes tagged).
+- `elite.json`: Elite-page extras per competition: full `venue`, `cats`, `regClose`, and the Drive results `folder` (the "כל התוצאות" button).
+
+The page shows podiums for בוגרים, בוגרות (the open pool) and U17 (the U17 pool: U17 only, U15 athletes are not shown).
 
 So after an Elite League competition:
 1. **Update the national rankings** as usual (results computed once, checked against the official PDFs).
-2. In the rankings repo's `data/elite.json`, set the competition's `folder` (Drive folder id of its results), and add its joint U15+U17 list under `u17group` (`python3 -I tools/results/u17group.py COMP_ID boulder r1.xlsx path/to/national-rankings/data/elite.json`, or from the joint U17 PDF when there are no xlsx files). For a new competition, also add `venue`, `cats`, `regClose`.
+2. In the rankings repo's `data/elite.json`, set the competition's `folder` (Drive folder id of its results). For a new competition, also add `venue`, `cats`, `regClose`.
 3. Update the podium lines in this repo's `data/updates.json` (the landing page's updates bar). The Elite page builds its own updates bar.
 
 Nothing in this repo needs rebuilding. `tools/elite/build_elite.py` is only for changes to the page's design (`template.html`).

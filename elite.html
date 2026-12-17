@@ -180,7 +180,8 @@ footer{font-size:13px;color:var(--muted);border-top:1px solid var(--mist);paddin
 <script>
 /* All data comes from the national rankings site (same origin): one update there updates this page too.
    results.json = place of every athlete per competition; competitions.json = season calendar;
-   elite.json = Elite League extras (full venue, categories, registration close, Drive results folder, joint U15+U17 list). */
+   elite.json = Elite League extras (full venue, categories, registration close, Drive results folder).
+   U17 podium = the U17 pool (U17 only; U15 athletes are not shown). */
 const DATA_BASE = '/National-Rankings/data/';
 let RESULTS = {}, META = {upcoming: [], past: []};
 function rerank(rows){ const s = rows.slice().sort((a,b) => a.place - b.place); let prev = null, place = 0;
@@ -202,7 +203,6 @@ function buildData(res, comps, extra){
     });
     out[comp] = d;
   });
-  Object.entries(extra.u17group || {}).forEach(([comp, v]) => Object.entries(v).forEach(([g, rows]) => { if (out[comp] && out[comp][g]) out[comp][g].U17 = rows; }));
   RESULTS = out;
   const league = comps.filter(c => c.kind === 'league').map(c => Object.assign(
     {id: c.id, name: c.name, disc: c.disc, start: c.start, end: c.end, venue: c.venue, cats: 'בוגרים, U17'}, (extra.comps || {})[c.id] || {}));
