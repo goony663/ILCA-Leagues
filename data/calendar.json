@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-03",
+ "updated": "2026-12-17",
  "source": "הליגה הפתוחה: \"רשימת תחרויות הליגה הפתוחה- עונת 2027-2026\" (טאב תחרויות לפרסום) · שאר הליגות: \"רשימת תחרויות ליגה ארצית וסימולציות- עונת 2027-2026\"",
  "items": [
   {
@@ -439,19 +439,23 @@
    "start": "2026-12-17",
    "title": "פרפורמנס רוק באר שבע",
    "sub": "בולדר",
-   "regClose": "2026-12-09",
+   "regClose": "2026-12-16",
    "hours": "אחה״צ/ערב",
    "fee": "70 ₪",
-   "feeMember": "למנויי פרפורמנס: 40 ₪"
+   "feeMember": "למנויי פרפורמנס: 40 ₪",
+   "info": "https://drive.google.com/file/d/1kxF3OCaUfjf62ZTyJTz_lVFxphYvSnbi/view"
   },
   {
    "league": "open",
    "kind": "lead",
    "start": "2026-12-25",
-   "end": "2026-12-27",
    "title": "רוקיז תל אביב",
    "sub": "הובלה",
-   "note": "פתיחת הרישום: בקרוב"
+   "regClose": "2026-12-23",
+   "hours": "בוקר-צהריים",
+   "fee": "130 ₪",
+   "feeMember": "לחברי מועדון מכבי ולמנויי רוקיז: 90 ₪",
+   "info": "https://drive.google.com/file/d/1ULNqeaa7J-cXeAQTo2Fx4zLs5lsNH3uP/view"
   },
   {
    "league": "open",

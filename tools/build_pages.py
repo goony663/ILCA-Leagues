@@ -51,6 +51,7 @@ function upcomingRow(c, opts = {}){
   meta.push(ILCA.regText(c));
   if (c.hours) meta.push(`<span>שעות: <strong>${ILCA.esc(c.hours)}</strong></span>`);
   if (c.fee) meta.push(`<span>דמי רישום: <strong>${ILCA.esc(c.fee)}</strong>${c.feeMember ? ' · ' + ILCA.esc(c.feeMember) : ''}</span>`);
+  if (c.info && /^https:\/\//.test(c.info)) meta.push(`<span><a href="${ILCA.esc(c.info)}" target="_blank" rel="noopener" style="color:var(--steel);font-weight:600">לדף המידע</a></span>`);
   return `<article class="item">${ILCA.dateBox(c)}<div class="body"><h3>${ILCA.esc(c.title)}</h3><div class="vn">${ILCA.esc(c.sub)}</div>
     <div class="meta">${meta.join('')}</div>${c.note ? `<div class="note">${ILCA.esc(c.note)}</div>` : ''}</div></article>`;
 }
