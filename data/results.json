@@ -7,6 +7,14 @@
   "drive": "https://drive.google.com/drive/folders/1jJgn8b1U44_tK8pYW7FPU0GSjuxUbxlo",
   "items": [
    {
+    "kind": "boulder",
+    "start": "2026-12-18",
+    "title": "רוקה אפיקים",
+    "sub": "ליגה ארצית בולדר",
+    "cats": "כל הקטגוריות (U11-U19)",
+    "pdf": "https://drive.google.com/file/d/1G3hBFRhwlkcJPp45_xWboJSNgwV4Zyvt/view"
+   },
+   {
     "kind": "sim",
     "start": "2026-12-16",
     "title": "סימולציית מאנקיז נתניה",
