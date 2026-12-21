@@ -78,7 +78,7 @@ function resultsPage(league){
     document.getElementById('list').innerHTML = past.map(c => {
       const d = ILCA.D(c.start), e = c.end && c.end !== c.start ? ILCA.D(c.end) : null, pdf = pdfOf(c);
       return `<article class="item" style="flex-wrap:wrap;padding:12px 0">
-        <div class="date"${e ? ' style="min-width:72px"' : ''}><span class="n disp ltr"${e ? ' style="font-size:32px"' : ''}>${e ? `${d.getDate()}–${e.getDate()}` : d.getDate()}</span><span class="m">${ILCA.MONTHS[d.getMonth()]}</span></div>
+        <div class="date"${e ? ' style="min-width:72px"' : ''}><span class="n disp ltr"${e ? ' style="font-size:25px;line-height:1.1"' : ''}>${e ? `${d.getDate()}–${e.getDate()}` : d.getDate()}</span><span class="m">${ILCA.MONTHS[d.getMonth()]}</span></div>
         <div class="body" style="flex:1 1 260px"><h3>${ILCA.esc(c.title)}</h3><div class="vn">${ILCA.esc(c.sub)}</div>
           ${c.cats ? `<div style="font-size:13px;color:var(--muted);margin-top:2px">קטגוריות: <strong style="color:var(--navy);font-weight:600">${ILCA.esc(c.cats)}</strong></div>` : ''}</div>
         ${pdf ? `<a class="btn" href="${pdf}" target="_blank" rel="noopener">__PDF__<span>לתוצאות (PDF)</span></a>` : '<span class="chip">התוצאות יעלו בקרוב</span>'}
