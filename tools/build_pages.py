@@ -122,8 +122,9 @@ def accordion(aid, title, subtitle, inner):
   <span class="acc-s"><span class="acc-lbl">פתיחה</span>{CHEV}</span></button>
   <div class="acc-p" id="{aid}" hidden>{inner}</div></section>'''
 
-def navcard(title, text, go, href=None, page=None, bar='var(--steel)', plain=False):
-    attr = f'href="{href}" target="_blank" rel="noopener"' if href else (f'data-page="{page}"' if page else '')
+def navcard(title, text, go, href=None, page=None, bar='var(--steel)', plain=False, target='_blank'):
+    # target '_top' opens the link as a whole page even when this page is shown inside the federation site's frame
+    attr = f'href="{href}" target="{target}" rel="noopener"' if href else (f'data-page="{page}"' if page else '')
     tag = 'a' if attr else 'div'
     cls = 'lcard' + (' plain' if plain else '')
     gocls = 'go' if attr else 'go" style="color:var(--slate)'
@@ -161,8 +162,8 @@ f'''<div class="row2">
     {accordion('open-champ','האליפות הפתוחה','אירוע השיא של העונה',open_champ)}
   </div>
   <nav class="side-nav" aria-label="תוצאות וליגות נוספות">
-    {navcard('תוצאות התחרויות','התוצאות המלאות של כל תחרות, בבולדר ובהובלה','לתוצאות',page='openResults')}
-    {navcard('ליגת הסטודנטים','בשיתוף אס״א ישראל. ניקוד מצטבר לספורטאים ולמוסדות האקדמיים.','להרשמה ולפרטים: פנו לרכזי הספורט במוסד',bar='var(--slate)',plain=True)}
+    {navcard('תוצאות התחרויות','התוצאות המלאות של כל תחרות, בבולדר ובהובלה','לתוצאות',href='https://ligaartzit.github.io/open-league/?from=league',target='_top')}
+    {navcard('ליגת הסטודנטים','בשיתוף אס״א ישראל. ניקוד מצטבר לספורטאים ולמוסדות האקדמיים.','לתוצאות ולדירוג',href='https://ligaartzit.github.io/open-league/asa.html?from=league',bar='var(--slate)',target='_top')}
   </nav>
 </div>''',
 UPCOMING_JS + r'''
