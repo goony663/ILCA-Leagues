@@ -174,8 +174,7 @@ ILCA.json('data/calendar.json').then(cal => {
 }).catch(() => { document.getElementById('upcoming').innerHTML = '<div class="empty">לא ניתן לטעון את רשימת התחרויות.</div>'; });
 ''')
 
-page('open-results.html','תוצאות התחרויות – הליגה הפתוחה','תוצאות התחרויות','הליגה הפתוחה · עונת <span class="ltr">2026/27</span>',('open','חזרה לליגה הפתוחה'),
-results_body(), RESULTS_JS + "resultsPage('open');", gap=28)
+# Open League results: Noam's page (ligaartzit/open-league), linked from the open.html card
 
 # ---------- National League ----------
 page('national.html','הליגה הארצית – התאחדות הטיפוס','הליגה הארצית','ליגת הילדים והנוער, קטגוריות: U11 עד U19 (שנתונים 2009 עד 2018)',('landing','חזרה לתחרויות לאומיות'),

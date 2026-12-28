@@ -5,7 +5,7 @@ Design by Noam ("דף תוצאות התאחדות הטיפוס"); built as plain
 
 Pages
 - `index.html` – landing page, all leagues (תחרויות לאומיות)
-- `open.html`, `open-results.html` – הליגה הפתוחה and its results
+- `open.html` – הליגה הפתוחה (its results and the student league are on ligaartzit.github.io/open-league)
 - `national.html`, `national-results.html`, `national-season.html` – הליגה הארצית, its results and the full season list
 - `elite.html` – ליגת העל
 - `championships.html` – אליפויות ישראל

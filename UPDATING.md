@@ -22,8 +22,8 @@ They keep their updates separate, so always:
 |---|---|---|
 | תחרויות לאומיות (landing) | `index.html` | hand-written; reads `data/calendar.json`, `data/updates.json` |
 | ליגת העל | `elite.html` | **generated** by `tools/elite/build_elite.py` (never edit elite.html by hand) |
-| הליגה הפתוחה / results | `open.html`, `open-results.html` | **generated** by `tools/build_pages.py` |
-| הליגה הפתוחה: results and student (אס"א) league | Noam's pages in repo `ligaartzit/open-league` (`index.html`, `asa.html`), linked from the two cards in `open.html` (opens as a full page, `?from=league` makes their back button return here). `open-results.html` is no longer linked. | not in this repo |
+| הליגה הפתוחה | `open.html` | **generated** by `tools/build_pages.py` |
+| הליגה הפתוחה: results and student (אס"א) league | Noam's pages in repo `ligaartzit/open-league` (`index.html`, `asa.html`), linked from the two cards in `open.html` (opens as a full page, `?from=league` makes their back button return here). | not in this repo |
 | הליגה הארצית / results / full season list | `national.html`, `national-results.html`, `national-season.html` | **generated** by `tools/build_pages.py` |
 | אליפויות ישראל | `championships.html` | **generated** by `tools/build_pages.py` |
 
