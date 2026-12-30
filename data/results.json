@@ -8,6 +8,14 @@
   "items": [
    {
     "kind": "boulder",
+    "start": "2026-12-29",
+    "title": "רוג׳ום קרית שמונה",
+    "sub": "ליגה ארצית בולדר",
+    "cats": "כל הקטגוריות (U11-U19)",
+    "pdf": "https://drive.google.com/file/d/1ndL6sL6Nfhv4AvhxnNmo69mOyj4w2y9-/view"
+   },
+   {
+    "kind": "boulder",
     "start": "2026-12-18",
     "title": "רוקה אפיקים",
     "sub": "ליגה ארצית בולדר",
